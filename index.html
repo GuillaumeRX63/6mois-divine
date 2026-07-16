@@ -1,1 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Divine ❤️</title>
 
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Georgia", serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2b0015, #8b0033, #ff5c8a);
+    color: white;
+}
+
+.center {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hidden {
+    display:none;
+}
+
+h1 {
+    font-size: 30px;
+    text-align:center;
+}
+
+.subtitle {
+    margin-top:20px;
+    font-size:18px;
+}
+
+/* Chargement */
+
+#loading {
+    animation: fade 2s infinite alternate;
+}
+
+@keyframes fade {
+    from {opacity:.4;}
+    to {opacity:1;}
+}
+
+
+/* cadenas */
+
+.lock {
+    font-size:90px;
+    margin-bottom:20px;
+}
+
+input {
+    width:180px;
+    height:50px;
+    border-radius:25px;
+    border:none;
+    text-align:center;
+    font-size:25px;
+    letter-spacing:10px;
+}
+
+.keyboard {
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(3,70px);
+    gap:10px;
+}
+
+button {
+    border:none;
+    border-radius:50%;
+    width:70px;
+    height:70px;
+    font-size:25px;
+    background:white;
+    color:#8b0033;
+}
+
+.shake {
+    animation: shake .3s;
+}
+
+@keyframes shake {
+    25% {transform:translateX(-10px);}
+    50% {transform:translateX(10px);}
+    75% {transform:translateX(-10px);}
+}
+
+
+/* enveloppe */
+
+.envelope {
+    font-size:100px;
+    cursor:pointer;
+}
+
+
+/* lettre */
+
+.paper {
+    background:#fff8f0;
+    color:#5a0025;
+    width:90%;
+    max-height:80vh;
+    overflow:auto;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 0 30px #0005;
+    line-height:1.6;
+}
+
+.paper h2 {
+    text-align:center;
+}
+
+
+.heart {
+    position:absolute;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall {
+    from {
+        transform:translateY(0);
+        opacity:1;
+    }
+    to {
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading" class="center">
+    <h1>Une surprise t'attend... ❤️</h1>
+</div>
+
+
+<div id="lockPage" class="center hidden">
+
+    <div class="lock">🔒</div>
+
+    <h1>Entre le code secret ❤️</h1>
+
+    <input id="code" readonly>
+
+    <div class="keyboard">
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="clearCode()">⌫</button>
+        <button onclick="add('0')">0</button>
+    </div>
+
+</div>
+  <div id="welcome" class="center hidden">
+    <h1>Bienvenue mon amour... ❤️</h1>
+</div>
+
+
+<div id="envelopePage" class="center hidden">
+
+    <div class="envelope" onclick="openLetter()">
+        ✉️
+    </div>
+
+    <h1>Pour Divine ❤️</h1>
+
+    <div class="subtitle">
+        Touchez pour ouvrir
+    </div>
+
+</div>
+
+
+
+<div id="letterPage" class="center hidden">
+
+    <div class="paper">
+
+        <h2>Joyeux 6 mois mon amour ❤️</h2>
+
+        <p>
+        Joyeux 6 mois mon amour. 
+        Tu as fais de moi l’homme le plus heureux, et tout cela, grâce à la personne incroyable que tu es. Alors, merci d’être toi❤️ Ne change jamais mon cœur, reste la fille rayonnante, élégante, joyeuse, charmante, drôle, attentionnée, sublime et curieuse que tu es. C’est autant de petites choses qui font de toi une personne hors du commun et exceptionnelle.
+        </p>
+
+        <p>
+        Je suis très reconnaissant d’avoir la chance d’être ton copain.
+        </p>
+
+        <p style="text-align:center;font-size:22px;">
+        Je t’aime Divine ❤️
+        </p>
+
+        <p style="text-align:center;">
+        T.A.S
+        </p>
+
+
+        <button onclick="love()" style="
+        display:block;
+        margin:25px auto;
+        width:180px;
+        height:55px;
+        border-radius:30px;">
+        ❤️ Je t'aime ❤️
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("lockPage").classList.remove("hidden");
+},2500);
+
+
+
+let entered="";
+
+function add(n){
+
+    if(entered.length>=4) return;
+
+    entered+=n;
+    document.getElementById("code").value=entered;
+
+
+    if(entered.length===4){
+
+        if(entered==="1601"){
+
+            document.getElementById("lockPage").classList.add("hidden");
+
+            document.getElementById("welcome").classList.remove("hidden");
+
+
+            setTimeout(()=>{
+
+                document.getElementById("welcome").classList.add("hidden");
+
+                document.getElementById("envelopePage")
+                .classList.remove("hidden");
+
+
+            },1500);
+
+
+        } else {
+
+
+            document.getElementById("code")
+            .classList.add("shake");
+
+
+            setTimeout(()=>{
+
+                document.getElementById("code")
+                .classList.remove("shake");
+
+                entered="";
+                document.getElementById("code").value="";
+
+
+            },500);
+
+
+        }
+
+    }
+
+}
+
+
+function clearCode(){
+
+    entered="";
+    document.getElementById("code").value="";
+
+}
+
+
+
+function openLetter(){
+
+    document.getElementById("envelopePage")
+    .classList.add("hidden");
+
+    document.getElementById("letterPage")
+    .classList.remove("hidden");
+
+}
+
+
+
+function love(){
+
+    for(let i=0;i<80;i++){
+
+        let heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+
+        heart.style.top="100vh";
+
+        heart.style.fontSize=(15+Math.random()*30)+"px";
+
+        heart.style.animationDuration=(2+Math.random()*3)+"s";
+
+
+        document.body.appendChild(heart);
+
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+
+    }
+
+
+}
+
+</script>
+  </body>
+</html>
